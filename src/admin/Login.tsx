@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { usePageMeta } from '../lib/usePageMeta'
 
 export default function Login() {
+
+  usePageMeta('Admin', 'Admin area', { noindex: true })
+
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

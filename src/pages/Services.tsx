@@ -2,6 +2,15 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { PortfolioCategory, PortfolioService } from '../types'
+import { usePageMeta } from '../lib/usePageMeta'
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initPopupWidget: (options: { url: string }) => void
+    }
+  }
+}
 
 const CALENDLY_URL = 'https://calendly.com/lammydebeautyspa/makeover'
 const FRESHA_URL = 'https://www.fresha.com/a/lammyde-beauty-and-spa-lounge-airdrie-3078-chinook-winds-drive-southwest-nk7xbjda/booking?allOffer=true&menu=true&pId=2757671&cartId=a5eb826e-fb79-4249-a8f9-82d0f4e7c58e'
@@ -152,6 +161,12 @@ function CategorySection({ category }: { category: PortfolioCategory }) {
 }
 
 export default function Services() {
+
+  usePageMeta(
+    'Spa & Beauty Services',
+    'Explore facials, brow services, manicures, pedicures, waxing and makeup at Lammyde Beauty & Spa Lounge in Airdrie. Book your appointment online.'
+  )
+
   const { data: categories, isLoading, isError } = useQuery({
     queryKey: ['portfolio-categories'],
     queryFn: fetchCategories,

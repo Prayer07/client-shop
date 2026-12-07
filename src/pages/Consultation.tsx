@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { supabase } from '../lib/supabase'
+import { usePageMeta } from '../lib/usePageMeta'
 
 type Tab = 'preconsult'
 
@@ -381,6 +382,12 @@ function PreConsultationForm() {
 
 // ─── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function Consultation() {
+
+  usePageMeta(
+    'Consultation Forms',
+    'Fill out your pre-consultation, media consent and beauty history forms before your appointment at Lammyde Beauty & Spa Lounge.'
+  )
+
   const [activeTab, setActiveTab] = useState<Tab>('preconsult')
 
   return (

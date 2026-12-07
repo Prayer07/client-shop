@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard'
 import SearchBar from '../components/SearchBar'
 import { FaShoppingBag } from 'react-icons/fa'
 import { FiSearch } from 'react-icons/fi'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const fetchProducts = async (): Promise<Product[]> => {
   const { data, error } = await supabase
@@ -17,6 +18,12 @@ const fetchProducts = async (): Promise<Product[]> => {
 }
 
 export default function Shop() {
+
+  usePageMeta(
+    'Shop Beauty Products',
+    'Shop beauty and skincare products from Lammyde Beauty & Spa Lounge. Order directly via WhatsApp.'
+  )
+
   const [search, setSearch] = useState('')
 
   const { data: products, isLoading, isError } = useQuery({

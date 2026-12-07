@@ -10,6 +10,7 @@ import { useIntersectionObserver } from '../lib/useIntersectionObserver'
 // import BlurText from '../components/reactbits/BlurText'
 import TextType from '../components/reactbits/TextType'
 import BlurText from '../components/reactbits/BlurText'
+import { usePageMeta } from '../lib/usePageMeta'
 
 // const fetchFeaturedProducts = async (): Promise<Product[]> => {
 //   const { data, error } = await supabase
@@ -25,6 +26,12 @@ import BlurText from '../components/reactbits/BlurText'
 const text3 = "We make self-care accessible so you can reduce stress, feel confident, and be fully present for what matters most. At Lammyde Beauty & Spa Lounge, every treatment is personalized, affordable, and designed to help you reconnect with your best self."
 
 export default function Home() {
+
+  usePageMeta(
+    'Facials, Brows, Waxing & Spa in Airdrie',
+    'Lammyde Beauty & Spa Lounge in Airdrie, Alberta. Facials, brow lamination, waxing, manicures, makeup and spa packages. Book online today.'
+  )
+
   // const { data: featured = [], isLoading } = useQuery({
   //   queryKey: ['featured-products'],
   //   queryFn: fetchFeaturedProducts,

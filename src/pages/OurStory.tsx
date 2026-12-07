@@ -1,3 +1,5 @@
+import { usePageMeta } from "../lib/usePageMeta"
+
 const storyParagraphs = [
   `At Lammyde Beauty & Spa Lounge, beauty is more than appearance — it is confidence, care, and the joy reflected in every smile. Our passion has always been rooted in helping people feel beautiful, refreshed, and confident in their own skin.`,
   `The inspiration behind Lammyde began with a simple but powerful lesson from my mother. She often said, "If you love seeing beautiful things, do not just admire them — take a step to create them, because those smiles can bring positive impact to lives around you." Those words became the foundation of a vision built on beauty, purpose, and transformation.`,
@@ -15,6 +17,11 @@ const values = [
 ]
 
 export default function OurStory() {
+
+  usePageMeta(
+    'Our Story',
+    'The story behind Lammyde Beauty & Spa Lounge in Airdrie, AB. A sanctuary for beauty lovers and self-care enthusiasts, led by a trained clinical aesthetician.'
+  )
 
   return (
     <div className="min-h-screen bg-cream">

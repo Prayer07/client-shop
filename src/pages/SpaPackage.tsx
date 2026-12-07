@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { SpaPackage } from '../types'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const FRESHA_URL =
   'https://www.fresha.com/a/lammyde-beauty-and-spa-lounge-airdrie-3078-chinook-winds-drive-southwest-nk7xbjda/booking?allOffer=true&menu=true&pId=2757671&cartId=a5eb826e-fb79-4249-a8f9-82d0f4e7c58e'
@@ -17,6 +18,12 @@ const fetchPackages = async (): Promise<SpaPackage[]> => {
 }
 
 export default function SpaPackages() {
+
+  usePageMeta(
+    'Spa Packages & Membership',
+    'Luxury spa packages and the Lammyde Glow & Wellness Membership. Self-care weekends, wellness bundles and yearly plans in Airdrie, AB.'
+  )
+
   const { data: packages, isLoading, isError } = useQuery({
     queryKey: ['spa-packages'],
     queryFn: fetchPackages,
