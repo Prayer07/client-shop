@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { supabase } from '../lib/supabase'
 import type { GiftCardDesign, GiftCardDenomination } from '../types'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const CLIENT_WHATSAPP = import.meta.env.VITE_CLIENT_WHATSAPP
 
@@ -403,6 +404,12 @@ function GiftCardModal({
 }
 
 export default function GiftCards() {
+
+  usePageMeta(
+    'Spa Gift Cards',
+    `Give the gift of beauty. Buy a Lammyde Beauty & Spa Lounge gift card for Mother's Day, birthdays, Christmas and every occasion.`
+  )
+
   const [selectedDesign, setSelectedDesign] = useState<GiftCardDesign | null>(null)
 
   const { data: designs, isLoading, isError } = useQuery({

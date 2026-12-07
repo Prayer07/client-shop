@@ -78,6 +78,7 @@ import AccountTab from './tabs/AccountTab'
 import NewsletterTab from './tabs/NewsletterTab'
 import GiftCardsTab from './tabs/GiftCardsTab'
 import FeedbacksTab from './tabs/FeedbacksTab'
+import { usePageMeta } from '../lib/usePageMeta'
 
 // ─── TAB TYPE ─────────────────────────────────────────────────────────────────
 type Tab = 'portfolio_cats' | 'portfolio_services' | 'spa_packages' | 'services' | 'settings' | 'enquiries' | 'subscribers' | 'account' | 'newsletter' | 'gift_cards' | "feedbacks"
@@ -99,6 +100,9 @@ const tabs: { id: Tab; label: string }[] = [
 
 // ─── MAIN DASHBOARD ───────────────────────────────────────────────────────────
 export default function Dashboard() {
+
+  usePageMeta('Admin', 'Admin area', { noindex: true })
+
   const navigate = useNavigate()
   const [activeTab, setActiveTab] = useState<Tab>('portfolio_cats')
 

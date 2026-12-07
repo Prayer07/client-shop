@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { supabase } from '../lib/supabase'
 import { useSettings } from '../lib/useSettings'
+import { usePageMeta } from "../lib/usePageMeta";
 
 const schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -15,6 +16,12 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 export default function Contact() {
+
+  usePageMeta(
+    'Contact Us',
+    'Contact Lammyde Beauty & Spa Lounge in Airdrie, Alberta. Send an enquiry or book your next appointment.'
+  )
+
   const [submitted, setSubmitted] = useState(false)
   const [serverError, setServerError] = useState('')
   const { data: settings } = useSettings()
